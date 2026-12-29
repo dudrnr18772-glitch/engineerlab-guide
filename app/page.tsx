@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CourseGrid, FAQ, SiteShell, SecretCodeCard, ExternalLink } from "./ui";
-import { courses, homeFaqs, partnerUrl, siteUrl, verifiedDate } from "./site-data";
+import { courses, homeFaqs, partnerUrl, siteUrl, updatedDate } from "./site-data";
 
 export const metadata: Metadata = {
   title: "엔지니어랩 강의 선택과 제휴 할인 안내",
@@ -108,7 +108,7 @@ export default function Home() {
           <ExternalLink className="button primary" href={partnerUrl}>공식 제휴 페이지에서 혜택 확인하기</ExternalLink>
         </div>
       </section>
-      <p className="verified container">정보 확인일: {verifiedDate}</p>
+      <p className="verified container">안내 수정일: {updatedDate}</p>
     </SiteShell>
   );
 }
