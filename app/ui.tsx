@@ -49,7 +49,7 @@ export function CourseGrid({ courses }: { courses: Course[] }) {
 }
 
 export function SecretCodeCard({ compact = false }: { compact?: boolean }) {
-  return <aside className={`code-card${compact ? " compact" : ""}`} aria-label="제휴 할인 안내"><div className="code-card-label"><span>COUPON GUIDE</span><strong>제휴 할인 안내</strong></div><div className="code-display"><small>혜택 확인 순서</small><strong>제휴 페이지 → 쿠폰함</strong></div><ExternalLink className="button primary full" href={partnerUrl}>공식 제휴 페이지 확인하기</ExternalLink><p>회원가입 후 마이페이지에서 쿠폰 발급 여부와 사용 조건을 확인하세요.</p></aside>;
+  return <aside className={`code-card${compact ? " compact" : ""}`} aria-label="제휴 할인 안내"><div className="code-card-label"><span>COUPON GUIDE</span><strong>제휴 할인 안내</strong></div><div className="code-display"><small>혜택 확인 순서</small><strong>제휴 페이지 → 쿠폰함</strong></div><ExternalLink className="button primary full" href={partnerUrl}>공식 제휴 페이지 확인하기</ExternalLink><p>제휴 페이지에서 특별 할인쿠폰 즉시 받기를 누른 뒤 로그인 또는 가입하고 보유쿠폰을 확인하세요.</p></aside>;
 }
 
 export function FAQ({ items }: { items: FAQItem[] }) {

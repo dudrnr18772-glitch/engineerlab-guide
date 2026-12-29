@@ -314,3 +314,15 @@ h2 { color: #153453; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.25; let
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Coupon instructions and course comparisons */
+.coupon-cover { display: block; width: 100%; height: auto; max-width: 380px; margin: 12px auto; border-radius: 12px; }
+.coupon-steps { display: grid; gap: 22px; }
+.coupon-step { border: 1px solid #d9e3f0; border-radius: 16px; padding: clamp(16px, 3vw, 28px); background: #fff; scroll-margin-top: 100px; }
+.coupon-step h3 { color: #173a78; }
+.coupon-step img { display: block; width: min(100%, 480px); height: auto; margin: 16px auto 0; border-radius: 10px; }
+.decision-panel { border: 1px solid #d9e3f0; border-radius: 16px; padding: clamp(16px, 3vw, 28px); background: #f5f8ff; }
+.decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.decision-grid article { background: white; border: 1px solid #d9e3f0; padding: 16px; border-radius: 12px; }
+.decision-grid p { font-size: .95rem; }
+@media (max-width: 760px) { .decision-grid { grid-template-columns: 1fr; } }
