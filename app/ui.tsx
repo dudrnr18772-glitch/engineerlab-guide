@@ -1,5 +1,5 @@
 import type { Course, FAQItem } from "./site-data";
-import { navigation, partnerUrl } from "./site-data";
+import { navigation } from "./site-data";
 import Link from "next/link";
 
 export function ExternalLink({ href, className = "", children }: { href: string; className?: string; children: React.ReactNode }) {
@@ -17,8 +17,8 @@ function Header({ currentPath }: { currentPath: string }) {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="엔지니어랩 가이드 홈"><LogoMark /><span><strong>엔지니어랩</strong><small>GUIDE</small></span></Link>
         <nav className="desktop-nav" aria-label="주요 메뉴">{navigation.map((item) => <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</Link>)}</nav>
-        <ExternalLink href={partnerUrl} className="header-cta">제휴 혜택 확인하기</ExternalLink>
-        <details className="mobile-nav"><summary aria-label="메뉴 열기"><span></span><span></span><span></span></summary><nav aria-label="모바일 메뉴">{navigation.map((item) => <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</Link>)}<ExternalLink href={partnerUrl}>제휴 혜택 확인하기</ExternalLink></nav></details>
+        <Link href="/secret-code/" className="header-cta">쿠폰 발급 안내</Link>
+        <details className="mobile-nav"><summary aria-label="메뉴 열기"><span></span><span></span><span></span></summary><nav aria-label="모바일 메뉴">{navigation.map((item) => <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</Link>)}<Link href="/secret-code/">쿠폰 발급 안내</Link></nav></details>
       </div>
     </header>
   </>;
@@ -29,7 +29,7 @@ function Footer() {
 }
 
 export function SiteShell({ currentPath, children }: { currentPath: string; children: React.ReactNode }) {
-  return <><a className="skip-link" href="#main-content">본문 바로가기</a><Header currentPath={currentPath} /><main id="main-content">{children}</main><Footer /><div className="mobile-coupon"><ExternalLink href={partnerUrl}>제휴 혜택 확인하기</ExternalLink></div></>;
+  return <><a className="skip-link" href="#main-content">본문 바로가기</a><Header currentPath={currentPath} /><main id="main-content">{children}</main><Footer /><div className="mobile-coupon"><Link href="/secret-code/">쿠폰 발급 안내</Link></div></>;
 }
 
 function CourseIcon({ type }: { type: Course["icon"] }) {
@@ -49,7 +49,7 @@ export function CourseGrid({ courses }: { courses: Course[] }) {
 }
 
 export function SecretCodeCard({ compact = false }: { compact?: boolean }) {
-  return <aside className={`code-card${compact ? " compact" : ""}`} aria-label="제휴 할인 안내"><div className="code-card-label"><span>COUPON GUIDE</span><strong>제휴 할인 안내</strong></div><div className="code-display"><small>혜택 확인 순서</small><strong>제휴 페이지 → 쿠폰함</strong></div><ExternalLink className="button primary full" href={partnerUrl}>공식 제휴 페이지 확인하기</ExternalLink><p>제휴 페이지에서 특별 할인쿠폰 즉시 받기를 누른 뒤 로그인 또는 가입하고 보유쿠폰을 확인하세요.</p></aside>;
+  return <aside className={`code-card${compact ? " compact" : ""}`} aria-label="제휴 할인 안내"><div className="code-card-label"><span>COUPON GUIDE</span><strong>제휴 할인 안내</strong></div><div className="code-display"><small>혜택 확인 순서</small><strong>제휴 페이지 → 쿠폰함</strong></div><Link className="button primary full" href="/secret-code/">쿠폰 발급 순서 보기</Link><p>제휴 페이지에서 특별 할인쿠폰 즉시 받기를 누른 뒤 로그인 또는 가입하고 보유쿠폰을 확인하세요.</p></aside>;
 }
 
 export function FAQ({ items }: { items: FAQItem[] }) {
@@ -59,3 +59,4 @@ export function FAQ({ items }: { items: FAQItem[] }) {
 export function Breadcrumbs({ current }: { current: string }) {
   return <nav className="breadcrumbs" aria-label="현재 위치"><ol><li><Link href="/">홈</Link></li><li aria-current="page">{current}</li></ol></nav>;
 }
+
