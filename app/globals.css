@@ -361,3 +361,12 @@ h2 { color: #153453; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.25; let
   .guide-content > .decision-panel { padding: 18px; margin-bottom: 36px; }
   .decision-grid article { padding: 15px; }
 }
+.decision-grid:has(> article:nth-child(3):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.decision-grid:has(> article:nth-child(3):last-child) > article:last-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .decision-grid:has(> article:nth-child(3):last-child) { grid-template-columns: 1fr; }
+}
