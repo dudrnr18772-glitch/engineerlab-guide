@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CourseGrid, FAQ, SiteShell, ExternalLink } from "./ui";
-import { courses, homeFaqs, partnerUrl, siteUrl, updatedDate } from "./site-data";
+import { CourseGrid, FAQ, SiteShell } from "./ui";
+import { courses, homeFaqs, siteUrl, updatedDate } from "./site-data";
 
 export const metadata: Metadata = {
   title: "엔지니어랩 인강 선택과 할인쿠폰 안내",
@@ -42,7 +42,7 @@ export default function Home() {
             <h1 id="home-title">엔지니어랩 강의와<br />할인 혜택을 한눈에</h1>
             <p className="hero-lead">과정별 강의 선택 기준과 학습 흐름을 비교하고, 제휴 페이지에서 할인 혜택을 확인하는 방법을 살펴보세요.</p>
             <div className="button-row">
-              <ExternalLink className="button primary" href={partnerUrl}>공식 제휴 페이지에서 쿠폰 받기</ExternalLink>
+              <Link className="button primary" href="/secret-code/">쿠폰 발급 순서 확인하기</Link>
               <a className="button secondary" href="#courses">강의 분야 살펴보기</a>
             </div>
             <p className="fine-print">쿠폰 대상 상품·유효기간·중복 할인 조건은 공식 페이지에서 최종 확인해야 합니다.</p>
@@ -105,10 +105,11 @@ export default function Home() {
       <section className="section-pad final-cta">
         <div className="container final-cta-inner">
           <div><p className="section-kicker">수강 전 마지막 확인</p><h2>제휴 혜택과 쿠폰 조건을 확인하세요</h2><p>발급 여부와 최종 적용 조건은 연결되는 공식 페이지에서 확인하세요.</p></div>
-          <ExternalLink className="button primary" href={partnerUrl}>공식 제휴 페이지에서 혜택 확인하기</ExternalLink>
+          <Link className="button primary" href="/secret-code/">쿠폰 발급 순서 확인하기</Link>
         </div>
       </section>
       <p className="verified container">안내 수정일: {updatedDate}</p>
     </SiteShell>
   );
 }
+

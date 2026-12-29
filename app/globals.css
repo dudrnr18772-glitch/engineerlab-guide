@@ -326,3 +326,47 @@ h2 { color: #153453; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.25; let
 .decision-grid article { background: white; border: 1px solid #d9e3f0; padding: 16px; border-radius: 12px; }
 .decision-grid p { font-size: .95rem; }
 @media (max-width: 760px) { .decision-grid { grid-template-columns: 1fr; } }
+
+
+/* Keep the comparison panel's padding independent of article section spacing. */
+.guide-content > .decision-panel {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 30px);
+  margin: 0 0 48px;
+  background: #edf4fb;
+}
+.decision-panel h2 { margin: 7px 0 12px; line-height: 1.35; }
+.decision-panel > p:not(.section-kicker) { margin: 0 0 18px; }
+.decision-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.decision-grid article {
+  min-width: 0;
+  padding: 18px;
+  border-color: #d4e0eb;
+  box-shadow: 0 3px 10px rgba(23, 59, 103, .04);
+}
+.decision-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 9px; }
+.decision-heading h3 { font-size: 17px; line-height: 1.4; margin: 0; }
+.decision-heading span { color: var(--primary); background: #e9f1fa; border-radius: 20px; padding: 2px 9px; font-size: 12px; font-weight: 750; }
+.decision-grid p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.decision-grid .decision-check { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.decision-check strong { color: var(--primary); }
+.decision-panel > .decision-note { font-size: 14px; }
+.decision-panel > .decision-source { margin: 12px 0 0 !important; font-size: 12px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .guide-content > .decision-panel { padding: 18px; margin-bottom: 36px; }
+  .decision-grid article { padding: 15px; }
+}
+.decision-grid:has(> article:nth-child(3):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.decision-grid:has(> article:nth-child(3):last-child) > article:last-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .decision-grid:has(> article:nth-child(3):last-child) { grid-template-columns: 1fr; }
+}
