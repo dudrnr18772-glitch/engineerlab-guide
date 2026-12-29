@@ -1,6 +1,7 @@
 export const siteUrl = "https://engineerlab-guide.netlify.app";
-export const partnerUrl = "https://www.engineerlab.co.kr/ee/promotion/2025/partner/index.php?partnerID=e7288";
+export const partnerUrl = "https://www.engineerlab.co.kr/events/partner?partnerID=e7288";
 export const verifiedDate = "2026-07-20";
+export const updatedDate = "2026-12-29";
 
 export type FAQItem = { question: string; answer: string };
 export type Instructor = { name: string; role: string; initials: string; note: string };
@@ -134,15 +135,15 @@ export const courses: Course[] = [
 export const homeFaqs: FAQItem[] = [
   { question: "엔지니어랩에서는 어떤 강의를 확인할 수 있나요?", answer: "전기기사, 전기산업기사, 전기공사기사, 전기기능사, 소방설비기사와 공기업 전기직·NCS 관련 과정을 확인할 수 있습니다. 실제 개설 과정은 공식 페이지에서 최종 확인하세요." },
   { question: "비전공자도 전기 자격증 강의를 들을 수 있나요?", answer: "기초 용어부터 설명하는 과정이 있는지 샘플 강의로 확인한 뒤 시작할 수 있습니다. 현재 수학·전기 기초 수준과 시험일까지 남은 기간을 함께 고려하세요." },
-  { question: "시크릿코드는 언제 입력하나요?", answer: "신규 회원은 회원가입 단계에서 영문 소문자 e와 숫자 7288을 붙여 e7288로 입력합니다. 가입 완료 전에 입력 여부를 확인하세요." },
-  { question: "e7288을 입력하면 어떤 혜택을 확인할 수 있나요?", answer: "6만원 할인쿠폰 발급 혜택을 확인할 수 있습니다. 쿠폰 대상 상품, 유효기간, 중복 할인 여부는 공식 프로모션 페이지와 결제 화면을 확인해야 합니다." },
-  { question: "기존 회원도 할인쿠폰을 받을 수 있나요?", answer: "기존 회원은 전용 프로모션 페이지에 로그인한 뒤 쿠폰을 직접 발급받을 수 있는 배너가 제공되는지 확인하세요. 신규 회원의 코드 입력 절차와는 다릅니다." },
+  { question: "회원가입할 때 코드를 입력해야 하나요?", answer: "현재 회원가입 시 시크릿코드 입력 절차는 없습니다. 제휴 페이지에서 혜택 안내를 확인하고, 로그인 후 마이페이지의 쿠폰에서 발급 여부를 살펴보세요." },
+  { question: "제휴 페이지에서 어떤 혜택을 확인할 수 있나요?", answer: "6만원 할인쿠폰 발급 혜택을 확인할 수 있습니다. 쿠폰 대상 상품, 유효기간, 중복 할인 여부는 공식 프로모션 페이지와 결제 화면을 확인해야 합니다." },
+  { question: "기존 회원도 할인쿠폰을 받을 수 있나요?", answer: "기존 회원은 전용 프로모션 페이지에 로그인한 뒤 쿠폰을 직접 발급받을 수 있는 배너가 제공되는지 확인하세요. 발급 대상과 사용 조건은 공식 페이지에서 확인하세요." },
 ];
 
 export const navigation = [
   { href: "/", label: "홈" },
   ...courses.map((course) => ({ href: `/${course.slug}/`, label: course.navName })),
-  { href: "/secret-code/", label: "시크릿코드·할인쿠폰" },
+  { href: "/secret-code/", label: "제휴 할인 안내" },
 ];
 
 export function getCourse(slug: string) { return courses.find((course) => course.slug === slug); }

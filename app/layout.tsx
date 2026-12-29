@@ -6,11 +6,11 @@ const SITE_URL = "https://engineerlab-guide.netlify.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "엔지니어랩 강의 안내와 시크릿코드 할인쿠폰 가이드",
+    default: "엔지니어랩 강의 선택과 제휴 할인 안내",
     template: "%s | 엔지니어랩 가이드",
   },
   description:
-    "전기·소방 자격증과 공기업 전기직 강의 선택 기준, 엔지니어랩 시크릿코드 e7288 이용 방법을 정리한 비공식 정보 가이드입니다.",
+    "전기·소방 자격증과 공기업 전기직 강의 선택 기준, 엔지니어랩 제휴 할인 확인 방법을 정리한 비공식 정보 가이드입니다.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
