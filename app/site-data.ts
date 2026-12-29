@@ -1,6 +1,7 @@
 export const siteUrl = "https://engineerlab-guide.netlify.app";
 export const partnerUrl = "https://www.engineerlab.co.kr/events/partner?partnerID=e7288";
-export const verifiedDate = "2026-12-29";
+export const verifiedDate = "2026-07-20";
+export const updatedDate = "2026-12-29";
 
 export type FAQItem = { question: string; answer: string };
 export type Instructor = { name: string; role: string; initials: string; note: string };
