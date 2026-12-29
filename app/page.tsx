@@ -4,19 +4,19 @@ import { CourseGrid, FAQ, SiteShell, SecretCodeCard, ExternalLink } from "./ui";
 import { courses, homeFaqs, partnerUrl, siteUrl, verifiedDate } from "./site-data";
 
 export const metadata: Metadata = {
-  title: "엔지니어랩 강의 안내와 시크릿코드 할인쿠폰 가이드",
-  description: "엔지니어랩 전기·소방 자격증과 공기업 NCS 강의를 비교하고 시크릿코드 e7288로 6만원 할인쿠폰을 확인하는 방법을 안내합니다.",
+  title: "엔지니어랩 강의 선택과 제휴 할인 안내",
+  description: "엔지니어랩 전기·소방 자격증과 공기업 NCS 강의 선택 기준, 제휴 페이지와 쿠폰함에서 할인 조건을 확인하는 순서를 안내합니다.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "엔지니어랩 강의와 할인 혜택을 한눈에",
-    description: "과정별 선택 기준과 시크릿코드 e7288 이용 순서를 확인하세요.",
+    description: "과정별 선택 기준과 제휴 할인 혜택 확인 순서를 살펴보세요.",
     url: siteUrl,
     images: [{ url: `${siteUrl}/assets/og/engineerlab-guide-home.jpg`, width: 1200, height: 630, alt: "전기·소방 자격증 학습 자료가 놓인 엔지니어랩 정보 가이드 대표 이미지" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "엔지니어랩 강의와 할인 혜택을 한눈에",
-    description: "과정별 선택 기준과 시크릿코드 e7288 이용 순서를 확인하세요.",
+    description: "과정별 선택 기준과 제휴 할인 혜택 확인 순서를 살펴보세요.",
     images: [`${siteUrl}/assets/og/engineerlab-guide-home.jpg`],
   },
 };
@@ -40,9 +40,9 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow">전기·소방 자격증부터 공기업 전기직까지</p>
             <h1 id="home-title">엔지니어랩 강의와<br />할인 혜택을 한눈에</h1>
-            <p className="hero-lead">과정별 강의 선택 기준과 학습 흐름, 회원가입 때 사용할 시크릿코드까지 필요한 정보를 차분하게 비교해 보세요.</p>
+            <p className="hero-lead">과정별 강의 선택 기준과 학습 흐름을 비교하고, 제휴 페이지에서 할인 혜택을 확인하는 방법을 살펴보세요.</p>
             <div className="button-row">
-              <ExternalLink className="button primary" href={partnerUrl}>시크릿코드 e7288로 가입하기</ExternalLink>
+              <ExternalLink className="button primary" href={partnerUrl}>공식 제휴 페이지 확인하기</ExternalLink>
               <a className="button secondary" href="#courses">강의 분야 살펴보기</a>
             </div>
             <p className="fine-print">쿠폰 대상 상품·유효기간·중복 할인 조건은 공식 페이지에서 최종 확인해야 합니다.</p>
@@ -89,12 +89,12 @@ export default function Home() {
 
       <section className="section-pad dark-section" aria-labelledby="steps-title">
         <div className="container">
-          <p className="section-kicker light">시크릿코드 이용 순서</p>
-          <h2 id="steps-title">회원가입부터 결제까지 4단계</h2>
+          <p className="section-kicker light">제휴 할인 확인 순서</p>
+          <h2 id="steps-title">제휴 페이지에서 결제까지 4단계</h2>
           <ol className="step-grid">
-            {["전용 프로모션 페이지에 접속합니다.", "회원가입 과정에서 e7288을 입력합니다.", "가입 후 쿠폰함에서 6만원 쿠폰 발급 여부를 확인합니다.", "결제 화면에서 쿠폰을 선택하고 최종 금액을 확인합니다."].map((step, index) => <li key={step}><span>{index + 1}</span><p>{step}</p></li>)}
+            {["공식 제휴 페이지에 접속해 혜택 안내를 확인합니다.", "필요하면 회원가입 후 로그인합니다.", "마이페이지 쿠폰함에서 발급 여부와 사용 조건을 확인합니다.", "대상 강의 결제 화면에서 사용 가능한 쿠폰과 최종 금액을 확인합니다."].map((step, index) => <li key={step}><span>{index + 1}</span><p>{step}</p></li>)}
           </ol>
-          <div className="center-row"><Link className="button warm" href="/secret-code/">시크릿코드 입력 순서 자세히 보기</Link></div>
+          <div className="center-row"><Link className="button warm" href="/secret-code/">제휴 할인 확인 방법 자세히 보기</Link></div>
         </div>
       </section>
 
@@ -104,8 +104,8 @@ export default function Home() {
 
       <section className="section-pad final-cta">
         <div className="container final-cta-inner">
-          <div><p className="section-kicker">가입 전 마지막 확인</p><h2>회원가입을 완료하기 전에 시크릿코드를 확인하세요</h2><p>발급 여부와 최종 적용 조건은 연결되는 공식 페이지에서 확인하세요.</p></div>
-          <ExternalLink className="button primary" href={partnerUrl}>e7288 입력하고 6만원 쿠폰 확인하기</ExternalLink>
+          <div><p className="section-kicker">수강 전 마지막 확인</p><h2>제휴 혜택과 쿠폰 조건을 확인하세요</h2><p>발급 여부와 최종 적용 조건은 연결되는 공식 페이지에서 확인하세요.</p></div>
+          <ExternalLink className="button primary" href={partnerUrl}>공식 제휴 페이지에서 혜택 확인하기</ExternalLink>
         </div>
       </section>
       <p className="verified container">정보 확인일: {verifiedDate}</p>
