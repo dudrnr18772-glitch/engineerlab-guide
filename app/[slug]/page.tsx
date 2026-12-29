@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Breadcrumbs, ExternalLink, FAQ, SiteShell } from "../ui";
-import { courses, getCourse, partnerUrl, siteUrl, verifiedDate } from "../site-data";
+import { courses, getCourse, partnerUrl, siteUrl, updatedDate } from "../site-data";
 
 export function generateStaticParams() { return courses.map((course) => ({ slug: course.slug })); }
 
@@ -37,7 +37,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const currentPath = `/${course.slug}/`;
   const related = course.related.map((item) => getCourse(item)).filter(Boolean);
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "WebPage", name: course.title, description: course.description, url: `${siteUrl}${currentPath}`, image: `${siteUrl}${course.ogImage}`, primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}${course.ogImage}`, width: 1200, height: 630, caption: course.ogAlt }, inLanguage: "ko-KR", dateModified: verifiedDate },
+    { "@context": "https://schema.org", "@type": "WebPage", name: course.title, description: course.description, url: `${siteUrl}${currentPath}`, image: `${siteUrl}${course.ogImage}`, primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}${course.ogImage}`, width: 1200, height: 630, caption: course.ogAlt }, inLanguage: "ko-KR", dateModified: updatedDate },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "홈", item: siteUrl }, { "@type": "ListItem", position: 2, name: course.name, item: `${siteUrl}${currentPath}` }] },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: course.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
   ];
@@ -54,7 +54,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <section><p className="section-kicker">함께 살펴보기</p><h2>관련 과정</h2><div className="related-links">{related.map((item) => item && <Link key={item.slug} href={`/${item.slug}/`}><strong>{item.name}</strong><span>{item.title} <b aria-hidden="true">→</b></span></Link>)}<Link href="/secret-code/"><strong>제휴 할인쿠폰 안내</strong><span>쿠폰 확인 순서 살펴보기 <b aria-hidden="true">→</b></span></Link></div></section>
       <section id="faq"><p className="section-kicker">자주 묻는 질문</p><h2>{course.name} 강의를 확인할 때</h2><FAQ items={course.faqs} /></section>
       <section className="inline-cta"><div><span>제휴 할인 안내</span><h2>수강 전 제휴 혜택을 확인하세요</h2><p>공식 제휴 페이지의 안내를 확인하고, 로그인 후 쿠폰함과 결제 화면에서 적용 여부를 살펴보세요.</p></div><ExternalLink className="button warm" href={partnerUrl}>공식 페이지에서 혜택 확인하기</ExternalLink></section>
-      <p className="verified">정보 확인일: {verifiedDate}</p><p className="article-disclosure">본 페이지는 강의 선택을 돕기 위한 비공식 정보입니다. 실제 강의 구성, 강사, 혜택 조건은 공식 페이지에서 최종 확인해야 합니다.</p>
+      <p className="verified">안내 수정일: {updatedDate}</p><p className="article-disclosure">본 페이지는 강의 선택을 돕기 위한 비공식 정보입니다. 실제 강의 구성, 강사, 혜택 조건은 공식 페이지에서 최종 확인해야 합니다.</p>
     </article></div>
   </SiteShell>;
 }
